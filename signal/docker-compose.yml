@@ -1,0 +1,29 @@
+# Hapus 'version' — deprecated di Docker Compose v2+
+services:
+  crypto-agent:
+    build: .
+    container_name: crypto-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data      # Persist SQLite DB
+      - ./logs:/app/logs      # Persist log files
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          memory: 128M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "python main.py"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

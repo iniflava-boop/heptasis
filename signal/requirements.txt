@@ -1,0 +1,20 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+python-telegram-bot[job-queue]==21.11.1   # Telegram bot + built-in async scheduler
+openai>=1.51.0                            # OpenRouter-compatible SDK (format sama)
+aiohttp>=3.10.10,<4.0                     # Async HTTP untuk news fetching
+httpx>=0.27.0,<1.0                        # Async HTTP untuk Binance API
+
+# ── Data & Technical Analysis ─────────────────────────────────────────────────
+pandas>=2.2.0                             # Tanpa upper bound — support pandas 3.x
+numpy>=1.26.0,<2.0                        # Pin <2.0 — library ta belum support numpy 2.x
+ta>=0.11.0                                # TA indicators (EMA, RSI, MACD, BB, ATR)
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+pytz>=2024.1                              # Timezone (WIB/Asia Jakarta)
+loguru>=0.7.2                             # Structured logging + auto-rotate
+orjson>=3.10.0                            # Fast JSON serialization
+tenacity>=8.5.0                           # Retry decorator untuk API calls
+
+# ── Storage ───────────────────────────────────────────────────────────────────
+aiosqlite>=0.20.0                         # Async SQLite — signal history & state
